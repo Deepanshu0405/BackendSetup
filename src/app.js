@@ -11,10 +11,12 @@ app.use(cors  ({
 app.use(express.json({limit: '20kb'}));
 app.use(express.urlencoded({limit: '10mb', extended: true}));
 app.use(express.static("public"));
-app.cookieParser();
+app.use(cookieParser());
 
 import userRouter from "./routes/user.routes.js";
 
-app.use("/users",userRouter)
+
+
+app.use("/api/v1/users",userRouter)
 
 export { app }
